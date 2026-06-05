@@ -1,7 +1,6 @@
 package com.restaurant.MultipleRestaurantSystem.auth.entity;
 
-
-
+import com.restaurant.MultipleRestaurantSystem.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,7 +13,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Entity
 @Table(name = "otp_verifications")
-public class OtpVerification {
+public class OtpVerification extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

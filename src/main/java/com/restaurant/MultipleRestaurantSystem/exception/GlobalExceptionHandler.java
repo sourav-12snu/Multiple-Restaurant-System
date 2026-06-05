@@ -156,17 +156,32 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleException(
             Exception ex,
-            HttpServletRequest request) {
+            HttpServletRequest request
+    ) {
 
-        ErrorResponse response = ErrorResponse.builder()
-                .timestamp(LocalDateTime.now())
-                .status(HttpStatus.INTERNAL_SERVER_ERROR.value())
-                .error("INTERNAL_SERVER_ERROR")
-                .message(ex.getMessage())
-                .path(request.getRequestURI())
-                .build();
+        ex.printStackTrace();
 
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+        ErrorResponse response =
+                ErrorResponse.builder()
+                        .timestamp(LocalDateTime.now())
+                        .status(
+                                HttpStatus.INTERNAL_SERVER_ERROR.value()
+                        )
+                        .error(
+                                "INTERNAL_SERVER_ERROR"
+                        )
+                        .message(
+                                "Something went wrong. Please try again later."
+                        )
+                        .path(
+                                request.getRequestURI()
+                        )
+                        .build();
+
+        return ResponseEntity
+                .status(
+                        HttpStatus.INTERNAL_SERVER_ERROR
+                )
                 .body(response);
     }
 }

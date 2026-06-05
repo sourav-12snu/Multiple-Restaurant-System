@@ -27,7 +27,7 @@ public class Restaurant extends BaseEntity {
     private Long id;
 
     @Column(nullable = false)
-    private String restaurantName;
+    private String restaurantName;;
 
     @Column(nullable = false)
     private String ownerName;

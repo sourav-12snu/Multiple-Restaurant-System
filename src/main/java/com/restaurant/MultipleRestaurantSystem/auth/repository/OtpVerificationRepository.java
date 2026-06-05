@@ -5,7 +5,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
-public interface OtpVerificationRepositor extends JpaRepository<OtpVerification, Long> {
+public interface OtpVerificationRepository
+        extends JpaRepository<OtpVerification, Long> {
 
     Optional<OtpVerification> findTopByEmailOrderByIdDesc(
             String email
